@@ -1,0 +1,137 @@
+[
+  {
+    "timestamp": "2025-08-23T12:55:42.052831",
+    "client_id": "test_client_gptbot",
+    "page": "https://example.com/gptbot_page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/bot)",
+    "bot_name": "OpenAI GPTBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client_gptbot&page=https%3A%2F%2Fexample.com%2Fgptbot_page"
+  },
+  {
+    "timestamp": "2025-08-23T12:55:45.102872",
+    "client_id": "test_client_claudebot",
+    "page": "https://example.com/claudebot_page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; ClaudeBot/1.0; +https://claude.ai)",
+    "bot_name": "Anthropic ClaudeBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client_claudebot&page=https%3A%2F%2Fexample.com%2Fclaudebot_page"
+  },
+  {
+    "timestamp": "2025-08-23T12:55:48.152486",
+    "client_id": "test_client_ccbot",
+    "page": "https://example.com/ccbot_page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; CCBot/2.0; +http://commoncrawl.org/faq/)",
+    "bot_name": "Common Crawl",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client_ccbot&page=https%3A%2F%2Fexample.com%2Fccbot_page"
+  },
+  {
+    "timestamp": "2025-08-23T12:56:57.827732",
+    "client_id": "test_client",
+    "page": "https://example.com/test",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/bot)",
+    "bot_name": "OpenAI GPTBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client&page=https://example.com/test"
+  },
+  {
+    "timestamp": "2025-08-23T12:57:13.796156",
+    "client_id": "test_client",
+    "page": "https://example.com/test",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/bot)",
+    "bot_name": "OpenAI GPTBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client&page=https://example.com/test"
+  },
+  {
+    "timestamp": "2025-08-23T12:57:15.257825",
+    "client_id": "test_client",
+    "page": "https://example.com/test",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/bot)",
+    "bot_name": "OpenAI GPTBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client&page=https://example.com/test"
+  },
+  {
+    "timestamp": "2025-08-23T12:57:16.811045",
+    "client_id": "test_client",
+    "page": "https://example.com/test",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/bot)",
+    "bot_name": "OpenAI GPTBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client&page=https://example.com/test"
+  },
+  {
+    "timestamp": "2025-08-23T12:57:36.995071",
+    "client_id": "test_client",
+    "page": "https://example.com/test",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; ClaudeBot/1.0; +https://claude.ai)",
+    "bot_name": "Anthropic ClaudeBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client&page=https://example.com/test"
+  },
+  {
+    "timestamp": "2025-08-23T12:57:38.204094",
+    "client_id": "test_client",
+    "page": "https://example.com/test",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; ClaudeBot/1.0; +https://claude.ai)",
+    "bot_name": "Anthropic ClaudeBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client&page=https://example.com/test"
+  },
+  {
+    "timestamp": "2025-08-29T17:58:11.701819",
+    "client_id": "test_client_gptbot",
+    "page": "https://example.com/gptbot_page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/bot)",
+    "bot_name": "OpenAI GPTBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client_gptbot&page=https%3A%2F%2Fexample.com%2Fgptbot_page"
+  },
+  {
+    "timestamp": "2025-08-29T17:58:14.754632",
+    "client_id": "test_client_claudebot",
+    "page": "https://example.com/claudebot_page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; ClaudeBot/1.0; +https://claude.ai)",
+    "bot_name": "Anthropic ClaudeBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client_claudebot&page=https%3A%2F%2Fexample.com%2Fclaudebot_page"
+  },
+  {
+    "timestamp": "2025-08-29T17:58:17.857780",
+    "client_id": "test_client_ccbot",
+    "page": "https://example.com/ccbot_page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; CCBot/2.0; +http://commoncrawl.org/faq/)",
+    "bot_name": "Common Crawl",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client_ccbot&page=https%3A%2F%2Fexample.com%2Fccbot_page"
+  },
+  {
+    "timestamp": "2025-09-02T18:14:13.736344",
+    "client_id": "test_client_gptbot",
+    "page": "https://example.com/gptbot_page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/bot)",
+    "bot_name": "OpenAI GPTBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client_gptbot&page=https%3A%2F%2Fexample.com%2Fgptbot_page"
+  },
+  {
+    "timestamp": "2025-09-02T18:14:16.789038",
+    "client_id": "test_client_claudebot",
+    "page": "https://example.com/claudebot_page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; ClaudeBot/1.0; +https://claude.ai)",
+    "bot_name": "Anthropic ClaudeBot",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client_claudebot&page=https%3A%2F%2Fexample.com%2Fclaudebot_page"
+  },
+  {
+    "timestamp": "2025-09-02T18:14:19.822007",
+    "client_id": "test_client_ccbot",
+    "page": "https://example.com/ccbot_page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (compatible; CCBot/2.0; +http://commoncrawl.org/faq/)",
+    "bot_name": "Common Crawl",
+    "url": "http://localhost:8000/pixel.gif?client_id=test_client_ccbot&page=https%3A%2F%2Fexample.com%2Fccbot_page"
+  }
+]

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LLM Bot Pixel Demo</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 32px; }
+      .card { max-width: 800px; background: #0f1422; color: #e9ecf2; border: 1px solid #202a43; border-radius: 14px; padding: 16px; }
+      .muted { color: #aab3c9; }
+      code, pre { background: rgba(255,255,255,0.06); padding: 8px 10px; border-radius: 8px; color: #dfe6ff; display: block; white-space: pre-wrap; }
+      a { color: #9bb7ff; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2 style="margin-top:0;">LLM Bot Pixel Demo</h2>
+      <p class="muted">This page has the tracking pixel <em>actually embedded</em> below. It also shows you the code snippet to copy.</p>
+
+      <h3>Option A – Pure <code>&lt;img&gt;</code> Pixel</h3>
+      <p class="muted">Displayed as code <em>and</em> actually loaded (invisible 1x1).</p>
+      <pre>
+&lt;img 
+  src="http://localhost:3021/pixel.gif?client_id=demo_client_123&amp;page=%7BPAGE_URL%7D" 
+  width="1" height="1" style="display:none;" alt="" /&gt;
+      </pre>
+
+      <!-- Real img pixel embedded -->
+      <img 
+        src="http://localhost:3021/pixel.gif?client_id=demo_client_123&page=LLM_Demo_Page" 
+        width="1" height="1" style="display:none;" alt="" />
+
+      <h3>Option B – JavaScript Pixel</h3>
+      <p class="muted">Auto-fills <code>window.location.href</code>. Shown as snippet + actually runs.</p>
+      <pre>
+&lt;script&gt;
+  (function() {
+    var clientId = 'demo_client_123';
+    var src = 'http://localhost:3021/pixel.gif?client_id=' + encodeURIComponent(clientId) +
+              '&page=' + encodeURIComponent(window.location.href);
+    var i = new Image();
+    i.src = src;
+  })();
+&lt;/script&gt;
+      </pre>
+
+      <p class="muted">Open the <a href="http://localhost:8000/" target="_blank" rel="noopener">dashboard</a> to view bot hits.</p>
+    </div>
+
+    <!-- Real JS pixel embedded -->
+    <script>
+      (function() {
+        var clientId = 'demo_client_123';
+        var src = 'http://localhost:3021/pixel.gif?client_id=' + encodeURIComponent(clientId) +
+                  '&page=' + encodeURIComponent(window.location.href);
+        var i = new Image();
+        i.src = src;
+      })();
+    </script>
+  </body>
+</html>
