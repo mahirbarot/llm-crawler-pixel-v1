@@ -25,5 +25,19 @@ for bot_name, user_agent in bot_agents.items():
 # Check logged events
 events = requests.get("http://localhost:8000/events.json").json()
 print(f"\nTotal events logged: {len(events)}")
-for event in events:
-    print(f"- {event['bot_name']} from {event['client_id']}")
+print("\nRecent events:")
+for event in events[-10:]:  # Show last 10 events
+    visitor_type = event.get('visitor_type', 'Unknown')
+    bot_name = event.get('bot_name', 'N/A')
+    client_id = event.get('client_id', 'N/A')
+    if visitor_type == "LLM Bot":
+        print(f"- {visitor_type}: {bot_name} from {client_id}")
+    else:
+        print(f"- {visitor_type} from {client_id}")
+
+# Summary
+llm_bots = [e for e in events if e.get('visitor_type') == 'LLM Bot']
+normal_users = [e for e in events if e.get('visitor_type') == 'Normal User']
+print(f"\nSummary:")
+print(f"- LLM Bot crawls: {len(llm_bots)}")
+print(f"- Normal user visits: {len(normal_users)}")

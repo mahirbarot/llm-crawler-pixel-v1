@@ -15,19 +15,19 @@
   <body>
     <div class="card">
       <h2 style="margin-top:0;">LLM Bot Pixel Demo</h2>
-      <p class="muted">This page has the tracking pixel <em>actually embedded</em> below. It also shows you the code snippet to copy.</p>
+      <p class="muted">This page has the tracking pixel <em>actually embedded</em> below. It tracks both LLM bot crawls and normal user visits. It also shows you the code snippet to copy.</p>
 
       <h3>Option A – Pure <code>&lt;img&gt;</code> Pixel</h3>
       <p class="muted">Displayed as code <em>and</em> actually loaded (invisible 1x1).</p>
       <pre>
 &lt;img 
-  src="http://localhost:3021/pixel.gif?client_id=demo_client_123&amp;page=%7BPAGE_URL%7D" 
+  src="http://localhost:8000/pixel.gif?client_id=demo_client_123&amp;page=%7BPAGE_URL%7D" 
   width="1" height="1" style="display:none;" alt="" /&gt;
       </pre>
 
       <!-- Real img pixel embedded -->
       <img 
-        src="http://localhost:3021/pixel.gif?client_id=demo_client_123&page=LLM_Demo_Page" 
+        src="http://localhost:8000/pixel.gif?client_id=demo_client_123&page=LLM_Demo_Page" 
         width="1" height="1" style="display:none;" alt="" />
 
       <h3>Option B – JavaScript Pixel</h3>
@@ -36,7 +36,7 @@
 &lt;script&gt;
   (function() {
     var clientId = 'demo_client_123';
-    var src = 'http://localhost:3021/pixel.gif?client_id=' + encodeURIComponent(clientId) +
+    var src = 'http://localhost:8000/pixel.gif?client_id=' + encodeURIComponent(clientId) +
               '&page=' + encodeURIComponent(window.location.href);
     var i = new Image();
     i.src = src;
@@ -51,7 +51,7 @@
     <script>
       (function() {
         var clientId = 'demo_client_123';
-        var src = 'http://localhost:3021/pixel.gif?client_id=' + encodeURIComponent(clientId) +
+        var src = 'http://localhost:8000/pixel.gif?client_id=' + encodeURIComponent(clientId) +
                   '&page=' + encodeURIComponent(window.location.href);
         var i = new Image();
         i.src = src;

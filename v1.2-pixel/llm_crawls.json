@@ -133,5 +133,125 @@
     "user_agent": "Mozilla/5.0 (compatible; CCBot/2.0; +http://commoncrawl.org/faq/)",
     "bot_name": "Common Crawl",
     "url": "http://localhost:8000/pixel.gif?client_id=test_client_ccbot&page=https%3A%2F%2Fexample.com%2Fccbot_page"
+  },
+  {
+    "timestamp": "2025-11-12T12:29:57.385946",
+    "client_id": "demo_client_123",
+    "page": "LLM_Demo_Page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=LLM_Demo_Page"
+  },
+  {
+    "timestamp": "2025-11-12T12:29:57.406837",
+    "client_id": "demo_client_123",
+    "page": "http://127.0.0.1:5500/v1.2-pixel/demo.html",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=http%3A%2F%2F127.0.0.1%3A5500%2Fv1.2-pixel%2Fdemo.html"
+  },
+  {
+    "timestamp": "2025-11-12T12:29:57.756153",
+    "client_id": "demo_client_123",
+    "page": "LLM_Demo_Page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=LLM_Demo_Page"
+  },
+  {
+    "timestamp": "2025-11-12T12:29:57.793828",
+    "client_id": "demo_client_123",
+    "page": "http://127.0.0.1:5500/v1.2-pixel/demo.html",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=http%3A%2F%2F127.0.0.1%3A5500%2Fv1.2-pixel%2Fdemo.html"
+  },
+  {
+    "timestamp": "2025-11-12T12:30:00.910006",
+    "client_id": "demo_client_123",
+    "page": "LLM_Demo_Page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=LLM_Demo_Page"
+  },
+  {
+    "timestamp": "2025-11-12T12:30:00.950852",
+    "client_id": "demo_client_123",
+    "page": "http://127.0.0.1:5500/v1.2-pixel/demo.html",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=http%3A%2F%2F127.0.0.1%3A5500%2Fv1.2-pixel%2Fdemo.html"
+  },
+  {
+    "timestamp": "2025-11-12T12:30:01.194726",
+    "client_id": "demo_client_123",
+    "page": "LLM_Demo_Page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=LLM_Demo_Page"
+  },
+  {
+    "timestamp": "2025-11-12T12:30:01.232709",
+    "client_id": "demo_client_123",
+    "page": "http://127.0.0.1:5500/v1.2-pixel/demo.html",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=http%3A%2F%2F127.0.0.1%3A5500%2Fv1.2-pixel%2Fdemo.html"
+  },
+  {
+    "timestamp": "2025-11-12T12:30:01.408390",
+    "client_id": "demo_client_123",
+    "page": "LLM_Demo_Page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=LLM_Demo_Page"
+  },
+  {
+    "timestamp": "2025-11-12T12:30:01.443322",
+    "client_id": "demo_client_123",
+    "page": "http://127.0.0.1:5500/v1.2-pixel/demo.html",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=http%3A%2F%2F127.0.0.1%3A5500%2Fv1.2-pixel%2Fdemo.html"
+  },
+  {
+    "timestamp": "2025-11-12T12:30:16.993526",
+    "client_id": "demo_client_123",
+    "page": "LLM_Demo_Page",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=LLM_Demo_Page"
+  },
+  {
+    "timestamp": "2025-11-12T12:30:17.006348",
+    "client_id": "demo_client_123",
+    "page": "http://127.0.0.1:5500/v1.2-pixel/demo.html",
+    "ip": "127.0.0.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "visitor_type": "Normal User",
+    "bot_name": null,
+    "url": "http://localhost:8000/pixel.gif?client_id=demo_client_123&page=http%3A%2F%2F127.0.0.1%3A5500%2Fv1.2-pixel%2Fdemo.html"
   }
 ]

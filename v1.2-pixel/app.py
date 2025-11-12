@@ -71,25 +71,29 @@ PIXEL_BYTES = (
 @app.get("/pixel.gif")
 async def pixel(request: Request, client_id: str, page: str = ""):
     """Tracking pixel endpoint.
-    - Logs only when the request User-Agent matches a known LLM bot
-    - Stores timestamp, client_id, page, ip, ua, bot_name, and full URL
+    - Logs ALL requests (both LLM bots and normal users)
+    - Stores timestamp, client_id, page, ip, ua, visitor_type, bot_name (if LLM), and full URL
     Always returns a 1x1 transparent GIF.
     """
     user_agent = request.headers.get("User-Agent", "")
     ip = get_client_ip(request)
     bot_name = match_llm_bot(user_agent)
+    
+    # Determine visitor type
+    visitor_type = "LLM Bot" if bot_name else "Normal User"
 
-    if bot_name:
-        event = {
-            "timestamp": datetime.utcnow().isoformat(),
-            "client_id": client_id,
-            "page": page,
-            "ip": ip,
-            "user_agent": user_agent,
-            "bot_name": bot_name,
-            "url": str(request.url),
-        }
-        append_event(event)
+    # Log ALL events (both LLM bots and normal users)
+    event = {
+        "timestamp": datetime.utcnow().isoformat(),
+        "client_id": client_id,
+        "page": page,
+        "ip": ip,
+        "user_agent": user_agent,
+        "visitor_type": visitor_type,
+        "bot_name": bot_name if bot_name else None,
+        "url": str(request.url),
+    }
+    append_event(event)
 
     headers = {
         "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
@@ -100,31 +104,42 @@ async def pixel(request: Request, client_id: str, page: str = ""):
 
 
 @app.get("/events.json")
-async def events(client_id: str | None = None, ip: str | None = None):
-    """Return raw events, optionally filtered by client_id and/or ip."""
+async def events(client_id: str | None = None, ip: str | None = None, visitor_type: str | None = None):
+    """Return raw events, optionally filtered by client_id, ip, and/or visitor_type."""
     data = load_events()
     if client_id:
         data = [e for e in data if e.get("client_id") == client_id]
     if ip:
         data = [e for e in data if e.get("ip") == ip]
+    if visitor_type:
+        data = [e for e in data if e.get("visitor_type") == visitor_type]
     return JSONResponse(data)
 
 
 @app.get("/", response_class=HTMLResponse)
-async def dashboard(request: Request, client_id: str | None = None, ip: str | None = None):
-    """Sleek dashboard to visualize tracked LLM bot crawls.
-    Filters: client_id, ip.
+async def dashboard(request: Request, client_id: str | None = None, ip: str | None = None, visitor_type: str | None = None):
+    """Sleek dashboard to visualize tracked LLM bot crawls and normal user visits.
+    Filters: client_id, ip, visitor_type.
     """
     all_events = load_events()
     viewer_ip = get_client_ip(request)
 
     # Filtered views
-    filtered = [e for e in all_events if (client_id is None or e.get("client_id") == client_id) and (ip is None or e.get("ip") == ip)]
+    filtered = [e for e in all_events if 
+                (client_id is None or e.get("client_id") == client_id) and 
+                (ip is None or e.get("ip") == ip) and
+                (visitor_type is None or e.get("visitor_type") == visitor_type)]
 
     total_events = len(all_events)
     unique_clients = len({e.get("client_id") for e in all_events})
     unique_ips = len({e.get("ip") for e in all_events})
-    unique_bots = len({e.get("bot_name") for e in all_events})
+    unique_bots = len({e.get("bot_name") for e in all_events if e.get("bot_name")})
+    
+    # Count by visitor type
+    llm_bot_events = [e for e in all_events if e.get("visitor_type") == "LLM Bot"]
+    normal_user_events = [e for e in all_events if e.get("visitor_type") == "Normal User"]
+    llm_bot_count = len(llm_bot_events)
+    normal_user_count = len(normal_user_events)
 
     # Aggregations
     def count_by(items: list[dict], key: str) -> dict:
@@ -134,7 +149,8 @@ async def dashboard(request: Request, client_id: str | None = None, ip: str | No
             counts[k] = counts.get(k, 0) + 1
         return counts
 
-    bot_counts = count_by(all_events, "bot_name")
+    bot_counts = count_by([e for e in all_events if e.get("bot_name")], "bot_name")
+    visitor_type_counts = count_by(all_events, "visitor_type")
     client_counts = count_by(all_events, "client_id")
     ip_counts = count_by(all_events, "ip")
     page_counts = count_by(all_events, "page")
@@ -143,12 +159,17 @@ async def dashboard(request: Request, client_id: str | None = None, ip: str | No
         return sorted(d.items(), key=lambda kv: kv[1], reverse=True)[:n]
 
     top_bots = top_n(bot_counts)
+    top_visitor_types = top_n(visitor_type_counts)
     top_clients = top_n(client_counts)
     top_ips = top_n(ip_counts)
     top_pages = top_n(page_counts)
 
     recent_events = list(reversed(all_events))[:20]
     recent_filtered = list(reversed(filtered))[:20]
+    
+    # Build selected attributes for dropdown
+    llm_bot_selected = 'selected' if visitor_type == "LLM Bot" else ''
+    normal_user_selected = 'selected' if visitor_type == "Normal User" else ''
 
     def render_kv_badges(items):
         if not items:
@@ -179,13 +200,28 @@ async def dashboard(request: Request, client_id: str | None = None, ip: str | No
             url_full = e.get("url", "") or ""
             url_short = (url_full[:60] + ("…" if len(url_full) > 60 else "")) if url_full else "—"
 
+            visitor_type = e.get("visitor_type", "Unknown")
+            bot_name = e.get("bot_name")
+            is_llm_bot = visitor_type == "LLM Bot"
+            
+            # Different badge styling for LLM bots vs normal users
+            if is_llm_bot and bot_name:
+                badge_class = "badge badge-bot"
+                badge_text = escape(bot_name)
+            elif is_llm_bot:
+                badge_class = "badge badge-bot"
+                badge_text = "LLM Bot"
+            else:
+                badge_class = "badge badge-user"
+                badge_text = "Normal User"
+            
             rows.append(
                 (
                     """
                 <tr>
                   <td>{date}</td>
                   <td>{time}</td>
-                  <td><span class='badge'>{bot}</span></td>
+                  <td><span class='{badge_class}'>{badge_text}</span></td>
                   <td>{client}</td>
                   <td>{ip}</td>
                   <td title="{url_full}">{url_cell}</td>
@@ -194,7 +230,8 @@ async def dashboard(request: Request, client_id: str | None = None, ip: str | No
                 """.format(
                         date=escape(date_part),
                         time=escape(time_part),
-                        bot=escape(e.get("bot_name", "Unknown")),
+                        badge_class=badge_class,
+                        badge_text=badge_text,
                         client=escape(e.get("client_id", "")),
                         ip=escape(e.get("ip", "")),
                         url_full=escape(url_full),
@@ -211,7 +248,7 @@ async def dashboard(request: Request, client_id: str | None = None, ip: str | No
               <tr>
                 <th>Date</th>
                 <th>Time</th>
-                <th>Bot</th>
+                <th>Visitor Type</th>
                 <th>Client</th>
                 <th>IP</th>
                 <th>Visited URL</th>
@@ -311,7 +348,9 @@ async def dashboard(request: Request, client_id: str | None = None, ip: str | No
         .chip-key {{ color: var(--text); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
         .chip-count {{ background: rgba(106,163,255,0.12); color: var(--accent); border: 1px solid rgba(106,163,255,0.28); padding: 2px 8px; border-radius: 999px; font-size: 12px; }}
 
-        .badge {{ background: rgba(106,163,255,0.12); color: var(--accent); border: 1px solid rgba(106,163,255,0.28); padding: 4px 8px; border-radius: 999px; font-size: 12px; }}
+        .badge {{ padding: 4px 8px; border-radius: 999px; font-size: 12px; }}
+        .badge-bot {{ background: rgba(106,163,255,0.12); color: var(--accent); border: 1px solid rgba(106,163,255,0.28); }}
+        .badge-user {{ background: rgba(76,175,80,0.12); color: #4caf50; border: 1px solid rgba(76,175,80,0.28); }}
 
         .table-wrap {{ overflow: auto; margin-top: 8px; }}
         table.table {{ width: 100%; border-collapse: collapse; font-size: 14px; table-layout: auto; }}
@@ -347,16 +386,21 @@ async def dashboard(request: Request, client_id: str | None = None, ip: str | No
         <header>
           <div>
             <div class="title">LLM Bot Pixel Tracker</div>
-            <div class="sub">Monitor LLM crawlers across clients via a simple tracking pixel</div>
+            <div class="sub">Monitor LLM crawlers and normal users across clients via a simple tracking pixel</div>
           </div>
           <form class="ip-form" method="get" action="/">
-            <div class="panel" style="display:flex; gap:8px; align-items:center;">
+            <div class="panel" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <div>
                 <div class="muted" style="font-size:12px; text-transform:uppercase; letter-spacing:.6px;">Filters</div>
                 <div class="muted" style="font-size:12px;">Your IP: {escape(viewer_ip or '')}</div>
               </div>
               <input type="text" name="client_id" value="{escape(client_id or '')}" placeholder="client_id" />
               <input type="text" name="ip" value="{escape(ip or '')}" placeholder="ip" />
+              <select name="visitor_type">
+                <option value="">All Visitors</option>
+                <option value="LLM Bot" {llm_bot_selected}>LLM Bots Only</option>
+                <option value="Normal User" {normal_user_selected}>Normal Users Only</option>
+              </select>
               <button type="submit">Apply</button>
             </div>
           </form>
@@ -372,8 +416,29 @@ async def dashboard(request: Request, client_id: str | None = None, ip: str | No
           </div>
           <div class="col-3">
             <div class="panel stat">
+              <div class="label">LLM Bot Crawls</div>
+              <div class="value" style="color: var(--accent);">{llm_bot_count}</div>
+              <div class="muted">Bot crawler visits</div>
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="panel stat">
+              <div class="label">Normal User Visits</div>
+              <div class="value" style="color: #4caf50;">{normal_user_count}</div>
+              <div class="muted">Regular user visits</div>
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="panel stat">
+              <div class="label">Visitor Types</div>
+              <div class="chips">{render_kv_badges(top_visitor_types)}</div>
+            </div>
+          </div>
+          
+          <div class="col-3">
+            <div class="panel stat">
               <div class="label">Top Bots</div>
-              <div class="chips">{render_kv_badges(top_bots)}</div>
+              <div class="chips">{render_kv_badges(top_bots) if top_bots else "<div class='empty'>None</div>"}</div>
             </div>
           </div>
           <div class="col-3">
@@ -414,12 +479,13 @@ async def dashboard(request: Request, client_id: str | None = None, ip: str | No
         <div class="row-gap" style="margin-top:20px;">
           <div class="panel">
             <div class="label" style="margin-bottom:8px;">How to embed pixel</div>
-            <div class="muted">Replace CLIENT_ID with your identifier. The page URL will be included.</div>
+            <div class="muted">Replace CLIENT_ID with your identifier. The page URL will be included. Tracks both LLM bots and normal users.</div>
             <pre style="white-space:pre-wrap; color:#dfe6ff; background:rgba(255,255,255,0.04); border:1px solid var(--border); padding:12px; border-radius:10px; overflow:auto;">
 &lt;script&gt;
   (function() {{
     var clientId = 'CLIENT_ID';
-    var src = window.location.protocol + '//' + window.location.host + '/pixel.gif?client_id=' + encodeURIComponent(clientId) + '&page=' + encodeURIComponent(window.location.href);
+    var pixelUrl = 'http://localhost:8000/pixel.gif';
+    var src = pixelUrl + '?client_id=' + encodeURIComponent(clientId) + '&page=' + encodeURIComponent(window.location.href);
     var i = new Image();
     i.src = src;
   }})();
